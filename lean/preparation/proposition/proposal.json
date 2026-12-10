@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n\\ge 1$, use the fixed coordinate board $\\{0,\\ldots,n-1\\}^2$.",
+      "id": "positive-board",
+      "lean_fragment": "abbrev A146304Cell (n : ℕ) := Fin n × Fin n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bishops on two distinct squares $(i,j)$ and $(i',j')$ attack each other exactly when $i-j=i'-j'$ or $i+j=i'+j'$.",
+      "id": "diagonal-attack",
+      "lean_fragment": "def a146304Difference {n : ℕ} (p : A146304Cell n) : ℤ :=\n  (p.1.val : ℤ) - p.2.val\n\ndef a146304DiagonalSum {n : ℕ} (p : A146304Cell n) : ℤ :=\n  (p.1.val : ℤ) + p.2.val\n\ndef a146304BishopGraph (n : ℕ) : SimpleGraph (A146304Cell n) where\n  Adj p q := p ≠ q ∧\n    (a146304Difference p = a146304Difference q ∨\n      a146304DiagonalSum p = a146304DiagonalSum q)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count the subsets of squares in which the bishops are pairwise nonattacking and every unoccupied square is attacked by a bishop in the subset.",
+      "id": "maximal-placement-count",
+      "lean_fragment": "def A146304Placement (n : ℕ) :=\n  {s : Finset (A146304Cell n) // (a146304BishopGraph n).IsIndepSet (s : Set (A146304Cell n)) ∧\n    ∀ t : Finset (A146304Cell n),\n      (a146304BishopGraph n).IsIndepSet (t : Set (A146304Cell n)) → s ⊆ t → t ⊆ s}\n\nnoncomputable instance (n : ℕ) : Fintype (A146304Placement n) := by\n  classical\n  unfold A146304Placement\n  infer_instance\n\nnoncomputable def a146304Count (n : ℕ) : ℕ :=\n  Fintype.card (A146304Placement n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=1$, with $a(1)=1$. For $n\\ge 2$, any nonattacking placement has at most $2n-2$ bishops, so this cap is automatic.",
+      "id": "offset-and-geometric-cap",
+      "lean_fragment": "def A146304Placement (n : ℕ) :=\n  {s : Finset (A146304Cell n) // (a146304BishopGraph n).IsIndepSet (s : Set (A146304Cell n)) ∧\n    ∀ t : Finset (A146304Cell n),\n      (a146304BishopGraph n).IsIndepSet (t : Set (A146304Cell n)) → s ⊆ t → t ⊆ s}\n\nnoncomputable instance (n : ℕ) : Fintype (A146304Placement n) := by\n  classical\n  unfold A146304Placement\n  infer_instance\n\nnoncomputable def a146304Count (n : ℕ) : ℕ :=\n  Fintype.card (A146304Placement n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "OEIS A146304 conjectures that $a(n)=O(n^{n-1})$. Is the following assertion true?\n\n$$\n\\exists C\\in\\mathbb{R}_{>0}\\ \\exists N\\in\\mathbb{N}_{\\ge 1}\\ \n\\forall n\\in\\mathbb{N},\\qquad n\\ge N\\ \\Longrightarrow\\ a(n)\\le Cn^{n-1}.\n$$",
+      "id": "eventual-upper-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, 1 ≤ N ∧\n    ∀ n : ℕ, N ≤ n → (a146304Count n : ℝ) ≤ C * (n : ℝ) ^ (n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fbc125615b027a76ac96235878d426f35bf7223d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target models the two diagonal attack directions on a square board, counts inclusion-maximal independent subsets and states the eventual bound with an explicit positive constant and cutoff.",
+      "credit": "OEIS lists Paolo Bonzini as the entry author and gives the conjecture no separate byline. Eric W. Weisstein contributed the graph interpretation. Andrew Howroyd supplied the color product identity. TrureTuring supplied the full formal refutation.",
+      "motivation": "OEIS A146304 counts the ways to place nonattacking bishops so that every remaining square is attacked. Its conjecture asks for a uniform eventual growth bound for these maximal placements.",
+      "statement": "For each natural number $n\\ge 1$, use the fixed coordinate board $\\{0,\\ldots,n-1\\}^2$. Bishops on two distinct squares $(i,j)$ and $(i',j')$ attack each other exactly when $i-j=i'-j'$ or $i+j=i'+j'$. Let $a(n)$ count the subsets of squares in which the bishops are pairwise nonattacking and every unoccupied square is attacked by a bishop in the subset.\n\nOEIS A146304 conjectures that $a(n)=O(n^{n-1})$. Is the following assertion true?\n\n$$\n\\exists C\\in\\mathbb{R}_{>0}\\ \\exists N\\in\\mathbb{N}_{\\ge 1}\\ \n\\forall n\\in\\mathbb{N},\\qquad n\\ge N\\ \\Longrightarrow\\ a(n)\\le Cn^{n-1}.\n$$",
+      "title": "OEIS A146304 maximal bishop placement growth conjecture"
+    },
+    "zh": {
+      "contribution": "Lean 用固定坐标棋盘的两类对角线定义攻击关系，对包含极大独立集计数，并用正实常数和正自然数截点写出最终上界。",
+      "credit": "OEIS 将条目署名给 Paolo Bonzini，猜想所在行没有单独署名。图论解释来自 Eric W. Weisstein，分色乘积恒等式来自 Andrew Howroyd，完整形式化否证来自 TrureTuring。",
+      "motivation": "OEIS A146304 计数的是棋盘上两两互不攻击且无法再加入一枚象的摆放。条目询问这些包含极大摆放的数量是否满足统一的最终增长上界。",
+      "statement": "对每个自然数 $n\\ge 1$，取坐标固定的棋盘 $\\{0,\\ldots,n-1\\}^2$。两个不同格子 $(i,j)$ 和 $(i',j')$ 上的象相互攻击，当且仅当 $i-j=i'-j'$ 或 $i+j=i'+j'$。令 $a(n)$ 为满足以下条件的格子子集数。子集内的象两两互不攻击，且每个空格都受到子集内某枚象的攻击。\n\nOEIS A146304 猜想 $a(n)=O(n^{n-1})$。下列命题是否成立？\n\n$$\n\\exists C\\in\\mathbb{R}_{>0}\\ \\exists N\\in\\mathbb{N}_{\\ge 1}\\ \n\\forall n\\in\\mathbb{N},\\qquad n\\ge N\\ \\Longrightarrow\\ a(n)\\le Cn^{n-1}.\n$$",
+      "title": "OEIS A146304 极大互不攻击象摆放数的增长猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101243-A8C1-OEISA146304MaximalBishopGrowthConjecture",
+  "review_scope": {
+    "boundary_cases": "The offset starts at one and the one-square board has one maximal placement. The geometric cap starts at side two. The positive cutoff keeps the total Lean definition at side zero outside the assertion.",
+    "correspondence": {
+      "conclusion": "For every board size n at or above the chosen cutoff, the real-valued count is at most the fixed multiplier times the real base n raised to the natural exponent n−1.",
+      "correspondence": "An unattacked vacant square can be added to an independent placement. Any strict independent extension supplies such a square. This identifies the OEIS count with the finite cardinal in Lean and preserves the eventual comparison.",
+      "definitions": "The fixed coordinate board is Fin n × Fin n. Adjacency uses equality of signed coordinate differences or of coordinate sums between distinct squares. The finite placement subtype encodes inclusion-maximal independent subsets.",
+      "hypotheses": "The eventual bound uses a positive real multiplier and a positive natural cutoff. The finite geometric cap for n≥2 follows from independence, and the n=1 term is included.",
+      "reviewer": "site-review-2wLx8hu95MiABlb3A-JkmtirKRfDD24v59Kehp1Ifm8",
+      "scope": "The frozen target presents the complete affirmative conjecture in the first FORMULA line. The separately credited product identity in the following line and the sample counts support the source description.",
+      "source_statement": "OEIS A146304, FORMULA line 1, asks whether the sequence a(n) has eventual upper growth O(n^(n−1)). The sequence description, OFFSET and COMMENTS specify the count and its starting index."
+    },
+    "dependencies": "Mathlib supplies finite types, finite sets, simple graphs and real arithmetic for the target. The separately cited TrureTuring declaration supplies the full refutation.",
+    "domains": "Board sizes and the cutoff are natural numbers. Diagonal labels are integers. The multiplier and both sides of the upper-bound comparison are real.",
+    "nonvacuity": "Every positive board has a finite independent set maximal under inclusion. Every positive cutoff includes itself and all larger sizes, and the comparison factor n^(n−1) is positive on that tail.",
+    "preparer": "site-publication-fbc125615b027a76ac96235878d426f35bf7223d",
+    "reviewer": "site-review-2wLx8hu95MiABlb3A-JkmtirKRfDD24v59Kehp1Ifm8",
+    "source_sha256": "f47d161eb4d375d93f48ff29af80b949276a31ffa2793a2d36cac86425556b5d",
+    "target_digest": "f575448ac504efb281eada6634bc6cb068c3baa9e836614c48e17d0bc344b86c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paolo Bonzini"
+    ],
+    "locator": "OEIS A146304, FORMULA (%F), first line, “Conjectured to be a(n) = O(n^(n-1)).” The sequence description, OFFSET (%O), and COMMENTS (%C) specify the count.",
+    "path": "README.md",
+    "prior_credit": "Paolo Bonzini is credited as the OEIS entry author. The FORMULA line carries no separate attribution or date. TrureTuring refutes the full eventual upper bound in D5.S3.Combinatorics.Graph.Domination.BishopMaximalPlacementGrowth.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "fbc125615b027a76ac96235878d426f35bf7223d",
+    "sha256": "f47d161eb4d375d93f48ff29af80b949276a31ffa2793a2d36cac86425556b5d"
+  },
+  "source_digest": "f47d161eb4d375d93f48ff29af80b949276a31ffa2793a2d36cac86425556b5d",
+  "sources": {
+    "README.md": {
+      "sha256": "f47d161eb4d375d93f48ff29af80b949276a31ffa2793a2d36cac86425556b5d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev A146304Cell (n : ℕ) := Fin n × Fin n\n\ndef a146304Difference {n : ℕ} (p : A146304Cell n) : ℤ :=\n  (p.1.val : ℤ) - p.2.val\n\ndef a146304DiagonalSum {n : ℕ} (p : A146304Cell n) : ℤ :=\n  (p.1.val : ℤ) + p.2.val\n\ndef a146304BishopGraph (n : ℕ) : SimpleGraph (A146304Cell n) where\n  Adj p q := p ≠ q ∧\n    (a146304Difference p = a146304Difference q ∨\n      a146304DiagonalSum p = a146304DiagonalSum q)\n  symm := ⟨by\n    intro p q h\n    exact ⟨h.1.symm, h.2.elim (fun h => Or.inl h.symm) (fun h => Or.inr h.symm)⟩⟩\n  loopless := ⟨by intro p h; exact h.1 rfl⟩\n\n/-- Independent sets maximal under inclusion on the fixed board. -/\ndef A146304Placement (n : ℕ) :=\n  {s : Finset (A146304Cell n) // (a146304BishopGraph n).IsIndepSet (s : Set (A146304Cell n)) ∧\n    ∀ t : Finset (A146304Cell n),\n      (a146304BishopGraph n).IsIndepSet (t : Set (A146304Cell n)) → s ⊆ t → t ⊆ s}\n\nnoncomputable instance (n : ℕ) : Fintype (A146304Placement n) := by\n  classical\n  unfold A146304Placement\n  infer_instance\n\nnoncomputable def a146304Count (n : ℕ) : ℕ :=\n  Fintype.card (A146304Placement n)\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, 1 ≤ N ∧\n    ∀ n : ℕ, N ≤ n → (a146304Count n : ℝ) ≤ C * (n : ℝ) ^ (n - 1)\n",
+    "state": "preparing",
+    "target_digest": "f575448ac504efb281eada6634bc6cb068c3baa9e836614c48e17d0bc344b86c"
+  },
+  "target_id": "proposition"
+}
