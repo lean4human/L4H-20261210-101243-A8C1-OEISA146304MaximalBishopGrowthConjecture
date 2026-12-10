@@ -24,6 +24,30 @@
           "value": "这条猜想询问象图的包含极大独立集数量是否最终由 $n^{n-1}$ 的固定倍数控制。"
         }
       },
+      "review": {
+        "boundary_cases": "The offset starts at one and the one-square board has one maximal placement. The geometric cap starts at side two. The positive cutoff keeps the total Lean definition at side zero outside the assertion.",
+        "correspondence": {
+          "conclusion": "For every board size n at or above the chosen cutoff, the real-valued count is at most the fixed multiplier times the real base n raised to the natural exponent n−1.",
+          "correspondence": "An unattacked vacant square can be added to an independent placement. Any strict independent extension supplies such a square. This identifies the OEIS count with the finite cardinal in Lean and preserves the eventual comparison.",
+          "definitions": "The fixed coordinate board is Fin n × Fin n. Adjacency uses equality of signed coordinate differences or of coordinate sums between distinct squares. The finite placement subtype encodes inclusion-maximal independent subsets.",
+          "hypotheses": "The eventual bound uses a positive real multiplier and a positive natural cutoff. The finite geometric cap for n≥2 follows from independence, and the n=1 term is included.",
+          "reviewer": "site-review-2wLx8hu95MiABlb3A-JkmtirKRfDD24v59Kehp1Ifm8",
+          "scope": "The frozen target presents the complete affirmative conjecture in the first FORMULA line. The separately credited product identity in the following line and the sample counts support the source description.",
+          "source_statement": "OEIS A146304, FORMULA line 1, asks whether the sequence a(n) has eventual upper growth O(n^(n−1)). The sequence description, OFFSET and COMMENTS specify the count and its starting index."
+        },
+        "dependencies": "Mathlib supplies finite types, finite sets, simple graphs and real arithmetic for the target. The separately cited TrureTuring declaration supplies the full refutation.",
+        "domains": "Board sizes and the cutoff are natural numbers. Diagonal labels are integers. The multiplier and both sides of the upper-bound comparison are real.",
+        "evidence": {
+          "audit_sha256": "75841ff037ee1980d486361c296d5a56afc4f92a4a4623db93f38c64fff997b7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c5d89c41c688c560f56c0ffa2f84fe415c6e7d7ae576f0cb4bfd1023ac090c2"
+        },
+        "nonvacuity": "Every positive board has a finite independent set maximal under inclusion. Every positive cutoff includes itself and all larger sizes, and the comparison factor n^(n−1) is positive on that tail.",
+        "preparer": "site-publication-fbc125615b027a76ac96235878d426f35bf7223d",
+        "reviewer": "site-review-2wLx8hu95MiABlb3A-JkmtirKRfDD24v59Kehp1Ifm8",
+        "source_sha256": "f47d161eb4d375d93f48ff29af80b949276a31ffa2793a2d36cac86425556b5d",
+        "target_digest": "f575448ac504efb281eada6634bc6cb068c3baa9e836614c48e17d0bc344b86c"
+      },
       "source": {
         "authors": [
           "Paolo Bonzini"
@@ -34,7 +58,7 @@
         "revision": "fbc125615b027a76ac96235878d426f35bf7223d",
         "sha256": "f47d161eb4d375d93f48ff29af80b949276a31ffa2793a2d36cac86425556b5d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f575448ac504efb281eada6634bc6cb068c3baa9e836614c48e17d0bc344b86c"
     }
   }

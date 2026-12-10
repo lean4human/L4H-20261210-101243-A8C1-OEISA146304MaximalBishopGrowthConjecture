@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=1 the product has one vertex. The total Lean type at n=0 lies outside the eventual assertion because its cutoff is positive.",
+      "clause": "positive-board",
+      "conclusion": "The vertex type describes the single coordinate board of side n used by the source count.",
+      "definitions": "Fin n contains precisely the indices from zero to n−1. The product Fin n × Fin n labels each board square exactly once.",
+      "dependencies": "This clause uses only the finite coordinate type and the positive index in the frozen target. The source description and OFFSET fix the intended range.",
+      "hypotheses": "The side constraint n≥1 comes from OFFSET 1,2. The inner inequality is applied only when N≤n and 1≤N.",
+      "nonvacuity": "Every positive side has at least the square (0,0), and every positive cutoff admits the board at its own index.",
+      "quantifiers": "The source indexes square boards by the positive integers. The target quantifies over natural board sizes at or above a positive cutoff.",
+      "scope_and_credit": "The OEIS entry specifies the square board. The coordinate model is a faithful formal presentation of the entry credited to Paolo Bonzini.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Integer subtraction preserves negative diagonals. The distinctness guard removes loops on every board, including the board with one square.",
+      "clause": "diagonal-attack",
+      "conclusion": "The resulting simple graph has an edge exactly when the bishops on the chosen distinct squares attack one another.",
+      "definitions": "The integer difference gives one diagonal direction and the integer sum gives the other. The disjunction in Adj implements the two directions.",
+      "dependencies": "The attack rule depends on the coordinate type and integer arithmetic. The OEIS COMMENTS entry identifies the count with maximal independent sets of the bishop graph.",
+      "hypotheses": "Both coordinate pairs lie in Fin n × Fin n. Distinctness excludes self-attack, and both diagonal labels are evaluated over the integers.",
+      "nonvacuity": "For n≥2 the squares (0,0) and (1,1) attack along the difference diagonal, and (0,1) and (1,0) attack along the sum diagonal.",
+      "quantifiers": "For each board the adjacency rule applies to each pair of vertices. It requires distinct squares and one of the two diagonal equalities.",
+      "scope_and_credit": "The two diagonal rules express the usual bishop graph named in the OEIS comment credited to Eric W. Weisstein.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the one-square board the empty set extends to the singleton, which is maximal and contributes the sole counted placement.",
+      "clause": "maximal-placement-count",
+      "conclusion": "An independent set is counted precisely when every square outside it has an attacking bishop inside it. The cardinal counts each actual subset once.",
+      "definitions": "Graph independence expresses pairwise nonattack. A placement is a finite subset with this property and inclusion maximality, and a(n) is the cardinal of that subtype.",
+      "dependencies": "The finite power set supports the placement subtype and its Fintype instance. This count uses the bishop graph and needs no external enumeration identity.",
+      "hypotheses": "Starting from an independent set, the ability to add an unattacked unoccupied square is equivalent to the existence of a strict independent superset.",
+      "nonvacuity": "A finite board admits an inclusion-maximal independent set by extending the empty set while an independent one-square extension is available.",
+      "quantifiers": "The condition is checked for every independent finset extending s. The reverse inclusion forces every such extension to equal s.",
+      "scope_and_credit": "The source description and the Weisstein comment specify inclusion maximality. Placements are unordered subsets on the fixed board, with all cardinalities allowed by maximality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The OFFSET and first term give a(1)=1. The plain expression 2n−2 gives zero at n=1, so the geometric cap carries the n≥2 guard.",
+      "clause": "offset-and-geometric-cap",
+      "conclusion": "Every independent subset for n≥2 has at most 2n−2 bishops. Omitting this automatic filter in the target preserves the original family and its count.",
+      "definitions": "There are 2n−1 signed difference labels. Independence permits at most one square per label, and the two extreme labels occur at opposite corners of equal sum.",
+      "dependencies": "The diagonal calculation applies to the frozen graph. Upstream physical_cap and source_family_card give the corresponding formal facts for maximal placements.",
+      "hypotheses": "For n≥2 the two extreme corner squares are distinct and attack along their common sum diagonal, so at least one extreme difference label is absent.",
+      "nonvacuity": "The single occupied square gives a placement at n=1. At n=2 the source lists four maximal placements of size two, realizing the stated cap.",
+      "quantifiers": "The first term concerns n=1. The capacity bound concerns every independent placement on every board whose side is at least two.",
+      "scope_and_credit": "The capacity appears in the OEIS sequence description. The declared bound and identity for the capped family are supporting TrureTuring results.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cutoff excludes n=0. If N=1, the case n=1 uses exponent zero and the comparison factor is one.",
+      "clause": "eventual-upper-bound",
+      "conclusion": "The target states a(n)≤C·n^(n−1) on the entire tail. Nonnegativity of the count and positivity of n on that tail give the standard Big-O reading.",
+      "definitions": "The natural placement count and the base n are cast to reals. The exponent n−1 is a natural exponent, evaluated only for positive board sizes.",
+      "dependencies": "The bound uses the finite cardinal defined in Target.lean and the ordering of real numbers. FORMULA line 1 supplies the scale n^(n−1).",
+      "hypotheses": "The explicit hypotheses are 0<C, 1≤N and N≤n. The final condition is an implication from the cutoff to an upper bound on a(n).",
+      "nonvacuity": "For every permitted cutoff the index n=N is included, and larger natural board sizes remain available. The comparison factor is strictly positive throughout.",
+      "quantifiers": "The target first chooses a positive real C and a positive natural N. Every natural n at or above N then uses that same C.",
+      "scope_and_credit": "OEIS FORMULA line 1 records the affirmative conjecture and gives no separate byline. The fixed TrureTuring result establishes the negation of this full claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1c5d89c41c688c560f56c0ffa2f84fe415c6e7d7ae576f0cb4bfd1023ac090c2",
+  "repository": "lean4human/L4H-20261210-101243-A8C1-OEISA146304MaximalBishopGrowthConjecture",
+  "reviewer_operation": "site-review-2wLx8hu95MiABlb3A-JkmtirKRfDD24v59Kehp1Ifm8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sequence description and COMMENTS identify the unordered inclusion-maximal nonattacking placements on the fixed square board. OFFSET and the initial term identify the one-square boundary. The capacity condition for larger boards follows from the diagonal attack rule. FORMULA line 1 supplies the only conjecture and the entire eventual upper bound is stated in the frozen target. FORMULA line 2 is the attributed product identity for n>1. The remaining sections provide counts, examples, programs, references and contributor credits.",
+  "source_digest": "f47d161eb4d375d93f48ff29af80b949276a31ffa2793a2d36cac86425556b5d",
+  "target_id": "proposition"
+}
