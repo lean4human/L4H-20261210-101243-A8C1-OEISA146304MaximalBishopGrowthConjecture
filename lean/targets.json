@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-101243-A8C1-OEISA146304MaximalBishopGrowthConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n\\ge 1$, use the fixed coordinate board $\\{0,\\ldots,n-1\\}^2$. Bishops on two distinct squares $(i,j)$ and $(i',j')$ attack each other exactly when $i-j=i'-j'$ or $i+j=i'+j'$. Let $a(n)$ count the subsets of squares in which the bishops are pairwise nonattacking and every unoccupied square is attacked by a bishop in the subset.\n\nOEIS A146304 conjectures that $a(n)=O(n^{n-1})$. Is the following assertion true?\n\n$$\n\\exists C\\in\\mathbb{R}_{>0}\\ \\exists N\\in\\mathbb{N}_{\\ge 1}\\ \n\\forall n\\in\\mathbb{N},\\qquad n\\ge N\\ \\Longrightarrow\\ a(n)\\le Cn^{n-1}.\n$$",
+          "title": "OEIS A146304 maximal bishop placement growth conjecture",
+          "value": "The conjecture asks whether the number of inclusion-maximal independent sets of the bishop graph is eventually bounded by a fixed multiple of $n^{n-1}$."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n\\ge 1$，取坐标固定的棋盘 $\\{0,\\ldots,n-1\\}^2$。两个不同格子 $(i,j)$ 和 $(i',j')$ 上的象相互攻击，当且仅当 $i-j=i'-j'$ 或 $i+j=i'+j'$。令 $a(n)$ 为满足以下条件的格子子集数。子集内的象两两互不攻击，且每个空格都受到子集内某枚象的攻击。\n\nOEIS A146304 猜想 $a(n)=O(n^{n-1})$。下列命题是否成立？\n\n$$\n\\exists C\\in\\mathbb{R}_{>0}\\ \\exists N\\in\\mathbb{N}_{\\ge 1}\\ \n\\forall n\\in\\mathbb{N},\\qquad n\\ge N\\ \\Longrightarrow\\ a(n)\\le Cn^{n-1}.\n$$",
+          "title": "OEIS A146304 极大互不攻击象摆放数的增长猜想",
+          "value": "这条猜想询问象图的包含极大独立集数量是否最终由 $n^{n-1}$ 的固定倍数控制。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paolo Bonzini"
+        ],
+        "locator": "OEIS A146304, FORMULA (%F), first line, “Conjectured to be a(n) = O(n^(n-1)).” The sequence description, OFFSET (%O), and COMMENTS (%C) specify the count.",
+        "path": "README.md",
+        "prior_credit": "Paolo Bonzini is credited as the OEIS entry author. The FORMULA line carries no separate attribution or date. TrureTuring refutes the full eventual upper bound in D5.S3.Combinatorics.Graph.Domination.BishopMaximalPlacementGrowth.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "fbc125615b027a76ac96235878d426f35bf7223d",
+        "sha256": "f47d161eb4d375d93f48ff29af80b949276a31ffa2793a2d36cac86425556b5d"
+      },
+      "state": "preparing",
+      "target_digest": "f575448ac504efb281eada6634bc6cb068c3baa9e836614c48e17d0bc344b86c"
+    }
+  }
 }
